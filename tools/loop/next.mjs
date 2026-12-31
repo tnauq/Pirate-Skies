@@ -28,9 +28,9 @@ if (who === '--status') {
   const asks = tasks.filter(t => t.owner === 'james' && !state.done.has(t.id) && t.needs.every(n => state.done.has(n)));
   if (asks.length) console.log(`Ready for James: ${asks.map(t => `${t.id} ${t.title}`).join('; ')}`);
 } else if (OWNERS.includes(who)) {
-  // Only Grok starts by itself, so only Grok needs stopping.
-  state.pace = who === 'grok' ? pace.grok : null;
-  const trouble = await addResults(state, who);
+  // Grok and ChatGPT start by themselves, so they need a limit for the day. Claude is started by hand.
+  state.pace = who === 'claude' ? null : pace[who];
+  const trouble = state.offline ? 'GitHub can\'t be reached from here, so this may be out of date, and somebody else may have the task.' : await addResults(state, who);
   if (trouble) console.log(`Note: ${trouble}\n`);
   for (const job of next(tasks, state, who, Math.max(1, Number(many) || 1))) {
     if (job.kind === 'NOTHING') { console.log(`NOTHING TO DO. ${job.why}`); continue; }

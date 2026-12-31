@@ -5,7 +5,7 @@
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { ownerOf } from './tasks.mjs';
-import { counts, git, read, slug } from './repo.mjs';
+import { counts, git, newest, read, slug } from './repo.mjs';
 import { inspect } from './lock.mjs';
 
 /** Time for a review to arrive after the checks pass. */
@@ -20,7 +20,7 @@ export function decide(f) {
   const owner = ownerOf(f.branch), wait = why => ({ merge: false, why });
   if (!OURS.includes(owner)) return wait('Not one of the loop\'s branches.');
   if (f.pr?.fork) return wait('It comes from somebody else\'s copy of the repository.');
-  if (owner !== 'grok' && !f.pr) return wait('No pull request yet.');
+  if (owner === 'claude' && !f.pr) return wait('No pull request yet.');
   if (!f.finished) return wait('Still being worked on.');
   if (f.pr?.draft) return wait('The pull request is a draft.');
   if (f.pr?.labels.includes('hold')) return wait('It has the "hold" label.');
@@ -42,7 +42,7 @@ const api = (...args) => JSON.parse(execFileSync('gh', ['api', ...args], { encod
 
 function gather(b, repo, pulls, mainRed) {
   const { finished, wrong, task } = inspect('origin/main', `origin/${b.name}`, b.name);
-  const run = (api(`repos/${repo}/commits/${b.sha}/check-runs`).check_runs ?? []).filter(r => r.name === 'check').sort((x, y) => new Date(y.started_at) - new Date(x.started_at))[0];
+  const run = newest(api(`repos/${repo}/commits/${b.sha}/check-runs`).check_runs ?? [], 'check');
   const check = !run ? { state: 'none', at: b.at } : { state: run.status !== 'completed' ? 'running' : run.conclusion === 'success' ? 'success' : 'failure', at: new Date(run.completed_at ?? run.started_at) };
   const found = pulls.find(p => p.head.ref === b.name && same(p.head.repo?.full_name, repo));
   const full = found && api(`repos/${repo}/pulls/${found.number}`);

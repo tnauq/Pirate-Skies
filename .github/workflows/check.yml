@@ -1,9 +1,9 @@
 name: Check
 
-# Runs on Grok's branches when they arrive, and on everybody's pull requests.
+# Runs on Grok's and ChatGPT's branches when they arrive, and on everybody else's pull requests.
 on:
   push:
-    branches: ["grok/**"]
+    branches: ["grok/**", "chatgpt/**", "codex/**"]
   pull_request:
 
 permissions:
@@ -15,10 +15,15 @@ concurrency:
 
 jobs:
   check:
+    # A pull request from one of the branches above has been checked already, when it was pushed.
+    if: >-
+      github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository ||
+      !(startsWith(github.head_ref, 'grok/') || startsWith(github.head_ref, 'chatgpt/') || startsWith(github.head_ref, 'codex/'))
     runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs:
       finished: ${{ steps.lock.outputs.finished }}
+      id: ${{ steps.lock.outputs.id }}
     env:
       BRANCH: ${{ github.head_ref || github.ref_name }}
       FORK: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
@@ -45,7 +50,7 @@ jobs:
         if: steps.lock.outputs.finished == 'true' || env.FORK == 'true'
         run: tools/check.sh
 
-  # Grok can't open pull requests reliably, so this does it. It needs one setting: Settings > Actions > General >
+  # Not every agent can open a pull request, so this does it. It needs one setting: Settings > Actions > General >
   # "Allow GitHub Actions to create and approve pull requests". Without it, the work still gets merged, just without a review.
   pull-request:
     if: ${{ !cancelled() && github.event_name == 'push' && needs.check.outputs.finished == 'true' }}
@@ -58,12 +63,13 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       BRANCH: ${{ github.ref_name }}
+      ID: ${{ needs.check.outputs.id }}
     steps:
       - uses: actions/checkout@v7
       - name: Open a pull request if there isn't one
         run: |
           [ "$(gh pr list --head "$BRANCH" --state open --json number --jq length)" = 0 ] || exit 0
-          id="$(grep -oE 'P[0-9]+' <<<"$BRANCH" | head -1)"
+          id="$ID"
           title="$(sed -nE "s/^### ($id) (.+)$/\1: \2/p" docs/TASKS.md)"
           gh pr create --base main --head "$BRANCH" --title "${title:-$BRANCH}" --body-file "docs/done/$id.md" \
             || echo "::notice::No pull request, so no review. The setting that allows it is off."

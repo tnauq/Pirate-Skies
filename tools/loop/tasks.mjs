@@ -6,8 +6,8 @@ export const STALE_HOURS = 3;
 
 /** The task number in a branch name such as grok/P07-hull, or null. */
 export const idIn = name => name.match(/(?:^|[/_-])([PD]\d+)(?![0-9A-Za-z])/)?.[1] ?? null;
-/** Who a branch belongs to: the part before the first slash. */
-export const ownerOf = branch => branch.split('/')[0];
+/** Who a branch belongs to: the part before the first slash. ChatGPT's coding tool likes to call its branches codex/. */
+export const ownerOf = branch => { const first = branch.split('/')[0]; return first === 'codex' ? 'chatgpt' : first; };
 
 export function parse(text) {
   const tasks = [];

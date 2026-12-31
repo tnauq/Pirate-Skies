@@ -24,7 +24,7 @@ It prints one task and the branch to use. Do that one. Don't pick from another l
 4. Run `tools/check.sh`. It has to end with `CHECK PASSED`.
 5. Replace the note `docs/done/<ID>.md` with the real one, in under 40 lines: what exists, how to use it, how each "Done when" line was checked, and what you decided yourself.
 6. Commit, then run `node tools/loop/lock.mjs`. It has to end with `LOCK PASSED`.
-7. Push the branch, and open a pull request titled `<ID>: <title>`. GitHub checks it, and merges it by itself about half an hour later.
+7. Push the branch. GitHub checks it, opens a pull request if there isn't one, and merges it by itself about half an hour later. Claude's branches need a pull request opened by hand, titled `<ID>: <title>`.
 
 **Stuck after three honest tries?** Make `STUCK` the first line of the note, then say what you tried and what goes wrong. Push it all. Claude takes it from there.
 

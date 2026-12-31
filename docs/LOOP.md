@@ -5,7 +5,7 @@ Claude, ChatGPT and Grok build the game side by side, each from its own list in 
 | Who | Starts how | Pace to begin with | What limits it |
 | --- | --- | --- | --- |
 | Claude | You, in the Pirate Skies project | 2 tasks at once | Weekly, and every five hours |
-| ChatGPT | You, in Codex: three batches a day | 3 tasks a batch | Weekly, and every five hours |
+| ChatGPT | By itself every three hours, or by hand | 1 task a run, 9 a day at most | Weekly, and every five hours |
 | Grok | An hourly automation | 10 tasks a day | Weekly |
 
 ## What happens by itself
@@ -24,7 +24,7 @@ An agent that gets stuck says so in its note, and the task goes to Claude.
 Set these once, in a browser. The GitHub app doesn't show them.
 
 1. **The web page:** [Settings > Pages](https://github.com/tnauq/Pirate-Skies/settings/pages), then set Source to **GitHub Actions**.
-2. **Reviews of Grok's work:** [Settings > Actions > General](https://github.com/tnauq/Pirate-Skies/settings/actions), then at the bottom tick **Allow GitHub Actions to create and approve pull requests** and save. Without it, Grok's work is merged without a review.
+2. **Pull requests for Grok's and ChatGPT's work:** [Settings > Actions > General](https://github.com/tnauq/Pirate-Skies/settings/actions), then at the bottom tick **Allow GitHub Actions to create and approve pull requests** and save. Without it, their work is merged without a review.
 
 ## Getting near 100% of each plan
 
@@ -32,7 +32,7 @@ Look once a day, at the same time.
 
 1. **Where will it finish?** Divide the % used by the share of its week that has passed. At 40% used with half the week gone, it finishes at 80%.
 2. **New pace** = old pace x 95 / that number. So 10 a day finishing at 80% becomes 12.
-3. Change the number in [PACE.json](PACE.json). Grok's next run follows it. For the other two it's a reminder.
+3. Change the number in [PACE.json](PACE.json). Grok and ChatGPT follow it from their next run. If the timer doesn't allow that many runs, change the timer too. For Claude it's a reminder.
 4. Is a list almost empty? `next.mjs --status` says how many tasks are ready. Ask Claude for more before you raise that pace.
 5. Save last-day burns for Grok. Start the other two's two days early, because they also have a five-hour limit.
 

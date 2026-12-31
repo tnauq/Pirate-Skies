@@ -13,10 +13,10 @@ Then follow that file exactly, from step 1 to step 5. If the shell or the GitHub
 
 ## ChatGPT
 
-In Codex, with the Pirate-Skies environment, at the start, middle and end of a shift:
+One line, wherever ChatGPT can run code. Every three hours by itself, or by hand:
 
 ```text
-Take the next 3 tasks on ChatGPT's list, one after another. Follow AGENTS.md. Give each its own branch, named chatgpt/ and the task's number, and its own pull request.
+In the repository tnauq/Pirate-Skies, read docs/prompts/chatgpt.md and follow it exactly, from step 1 to step 5.
 ```
 
 ## Claude

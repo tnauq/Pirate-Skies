@@ -3,8 +3,8 @@
 //   node tools/loop/lock.mjs [base] [head] [branch]     origin/main, HEAD and the current branch by default
 import { appendFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { idIn, ownerOf, parse } from './tasks.mjs';
-import { git, isFinished, show } from './repo.mjs';
+import { ownerOf, parse } from './tasks.mjs';
+import { git, idOf, isFinished, show } from './repo.mjs';
 
 /** Only Claude's branches may touch these. */
 const SHARED = ['.github/', 'tools/', 'game/core/', 'docs/', 'AGENTS.md', 'CLAUDE.md', 'README.md', 'project.godot', 'export_presets.cfg', '.gitignore', '.gitattributes'];
@@ -21,7 +21,7 @@ export function problems(files, task, branch) {
     if (f.path.startsWith('tests/')) for (const line of f.added ?? []) if (HOLLOW.some(h => h.test(line))) wrong.push(`${f.path} has a check that can't fail: ${line.trim().slice(0, 100)}`);
   }
   if (ownerOf(branch) === 'claude') return wrong;
-  if (!task) return [...wrong, `The branch ${branch} has no task number in its name that's on the list.`];
+  if (!task) return [...wrong, `The branch ${branch} isn't for one task on the list. Put its number in the branch's name.`];
   if (task.owner !== ownerOf(branch)) wrong.push(`${task.id} is on ${task.owner}'s list, and this branch is ${ownerOf(branch)}'s.`);
   const note = `docs/done/${task.id}.md`, tests = task.folders.map(f => f.startsWith('game/') ? f.replace('game/', 'tests/') : `tests/${f}`);
   for (const f of files) {
@@ -44,15 +44,15 @@ export function changes(base, head) {
 }
 
 export function inspect(base, head, branch) {
-  const id = idIn(branch), task = parse(show(base, 'docs/TASKS.md') ?? '').find(t => t.id === id) ?? null;
+  const id = idOf(branch, head, base), task = parse(show(base, 'docs/TASKS.md') ?? '').find(t => t.id === id) ?? null;
   const finished = ownerOf(branch) === 'claude' || (id != null && isFinished(show(head, `docs/done/${id}.md`)));
   return { id, task, finished, wrong: problems(changes(base, head), task, branch) };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [base = 'origin/main', head = 'HEAD', branch = git('rev-parse', '--abbrev-ref', 'HEAD')] = process.argv.slice(2);
-  const { finished, wrong } = inspect(base, head, branch);
-  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `finished=${finished}\n`);
+  const { id, finished, wrong } = inspect(base, head, branch);
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `finished=${finished}\nid=${id ?? ''}\n`);
   for (const w of wrong) console.log(`LOCKED: ${w}`);
   console.log(wrong.length ? 'LOCK FAILED' : finished ? 'LOCK PASSED' : 'LOCK PASSED so far. The task is only started.');
   process.exit(wrong.length ? 1 : 0);

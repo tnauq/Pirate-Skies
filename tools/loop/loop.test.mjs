@@ -1,10 +1,10 @@
 // Run with: node --test tools/loop/loop.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { audit, idIn, next, parse, summary } from './tasks.mjs';
+import { audit, idIn, next, ownerOf, parse, summary } from './tasks.mjs';
 import { problems } from './lock.mjs';
 import { decide } from './merge.mjs';
-import { counts, isFinished, stage } from './repo.mjs';
+import { counts, isFinished, newest, stage } from './repo.mjs';
 
 const card = (id, owner, needs, folder, title = 'Something') => `### ${id} ${title}\n\n- **Owner:** ${owner}\n- **Needs:** ${needs}\n- **Folder:** \`${folder}\`\n- **Read:** The ship\n\nBuild:\n\n- A thing.\n\nDone when:\n\n- It works.\n`;
 const list = parse(['# Tasks', card('P01', 'Claude', 'nothing', 'game/ship/'), card('P02', 'Grok', 'nothing', 'game/hull/'), card('P03', 'Grok', 'P01, P02', 'game/ram/'),
@@ -78,12 +78,12 @@ test('Claude may change shared files', () => assert.deepEqual(problems([file('ga
 
 const ready = (more = {}) => ({ branch: 'grok/P02', finished: true, wrong: [], at: ago(2), check: { state: 'success', at: ago(1) }, pr: null, mainRed: false, now, ...more });
 const pr = (more = {}) => ({ draft: false, labels: [], fork: false, conflicts: false, comments: [], ...more });
-test('merges finished, checked work', () => { assert.equal(decide(ready()).merge, true); assert.equal(decide(ready({ branch: 'chatgpt/P04', pr: pr() })).merge, true); });
+test('merges finished, checked work, with or without a pull request', () => { assert.equal(decide(ready({ branch: 'chatgpt/P04' })).merge, true); assert.equal(decide(ready()).merge, true); assert.equal(decide(ready({ branch: 'chatgpt/P04', pr: pr() })).merge, true); });
 test('holds everything that isn\'t ready', () => {
   const bot = { user: { type: 'Bot' }, author_association: 'NONE', created_at: ago(1.5).toISOString() };
   for (const [more, why] of [[{ finished: false }, /worked on/], [{ wrong: ['x'] }, /Locked/], [{ check: { state: 'failure', at: ago(1) } }, /failed/], [{ check: { state: 'none', at: ago(1) } }, /hasn't been checked/],
     [{ mainRed: true }, /main is broken/], [{ pr: pr({ draft: true }) }, /draft/], [{ pr: pr({ labels: ['hold'] }) }, /hold/], [{ pr: pr({ fork: true }) }, /somebody else/], [{ pr: pr({ conflicts: true }) }, /clashes/],
-    [{ pr: pr({ comments: [bot] }) }, /1 review comment/], [{ pr: pr(), check: { state: 'success', at: ago(0.1) } }, /24 more minutes/], [{ branch: 'chatgpt/P04' }, /No pull request/], [{ branch: 'someone/P02' }, /Not one of/]]) {
+    [{ pr: pr({ comments: [bot] }) }, /1 review comment/], [{ pr: pr(), check: { state: 'success', at: ago(0.1) } }, /24 more minutes/], [{ branch: 'claude/thread-1' }, /No pull request/], [{ branch: 'someone/P02' }, /Not one of/]]) {
     const d = decide(ready(more)); assert.equal(d.merge, false); assert.match(d.why, why);
   }
 });
@@ -100,3 +100,8 @@ test('a stuck task goes to Claude and isn\'t offered to its owner again', () => 
 });
 test('reads what a note says', () => assert.deepEqual(['STARTED now', 'STUCK\nwhy', 'DROPPED: trial', '# P02\nStuck on nothing.', ' ', null].map(stage), ['started', 'stuck', 'dropped', 'finished', null, null]));
 test('a note that only says STARTED isn\'t finished', () => { assert.equal(isFinished('STARTED 2026-12-31'), false); assert.equal(isFinished('# P02\nDone.'), true); assert.equal(isFinished(null), false); });
+test('codex/ branches are ChatGPT\'s', () => { assert.equal(ownerOf('codex/P05-look'), 'chatgpt'); assert.deepEqual(problems([file('game/sky/x.gd')], list.find(t => t.id === 'P04'), 'codex/anything'), []); });
+test('a skipped check doesn\'t hide the one that ran', () => {
+  const runs = [{ name: 'check', conclusion: 'success', started_at: '2026-12-31T10:00:00Z' }, { name: 'check', conclusion: 'skipped', started_at: '2026-12-31T10:05:00Z' }, { name: 'other', conclusion: 'failure', started_at: '2026-12-31T11:00:00Z' }];
+  assert.equal(newest(runs, 'check').conclusion, 'success'); assert.equal(newest([], 'check'), null);
+});
