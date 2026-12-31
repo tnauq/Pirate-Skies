@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Pirate Skies</title>
+<meta name="claude:search" content="A first-person steampunk airship game that runs in the browser. You work a sloop's sails, wheel, height lever and boiler by hand, fly between floating islands above a lava sea, and swing on a grappling hook. First flyable prototype, inspired by Sea of Thieves, with a stylized look.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#3f86bf;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+canvas{display:block;outline:none;touch-action:none}
+#load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;text-align:center;color:#fdf6e3;font:17px/1.4 Georgia,serif;background:linear-gradient(#2f78b4,#9fd0e0 62%,#f3e4bd)}
+#load h1{font-size:46px;line-height:1.05;margin:0;color:#14202c}#load p{margin:0;color:#14202c;max-width:32ch}
+#bar{width:min(260px,70vw);height:12px;border:2px solid #14202c;border-radius:8px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:#b8463a}
+</style>$GODOT_HEAD_INCLUDE</head><body>
+<canvas id="canvas">Your browser can't show this game.</canvas>
+<div id="load"><h1>Pirate Skies</h1><div id="bar"><i></i></div><p id="msg">Loading about 32 MB</p></div>
+<script src="$GODOT_URL"></script>
+<script>{
+const cfg=$GODOT_CONFIG,box=document.getElementById('load'),msg=document.getElementById('msg'),bar=document.querySelector('#bar i');
+const fail=e=>{msg.textContent='The game could not start: '+(e&&e.message||e)};
+const miss=Engine.getMissingFeatures({threads:false});
+if(miss.length)fail('missing '+miss.join(', '));
+else new Engine(cfg).startGame({onProgress(a,b){if(b>0){bar.style.width=100*a/b+'%';if(a>=b)msg.textContent='Building the islands'}}}).then(()=>box.remove(),fail);
+}</script></body></html>
