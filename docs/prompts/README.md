@@ -13,11 +13,19 @@ Then follow that file exactly, from step 1 to step 5. If the shell or the GitHub
 
 ## ChatGPT
 
-One line, wherever ChatGPT can run code. Every three hours by itself, or by hand:
+In the ChatGPT app, in the same place it built Cyclone Crash:
 
 ```text
-In the repository tnauq/Pirate-Skies, read docs/prompts/chatgpt.md and follow it exactly, from step 1 to step 5.
+Every 3 hours, starting now: in the repository tnauq/Pirate-Skies, read docs/prompts/chatgpt.md and follow it exactly, from step 1 to step 5.
 ```
+
+It should then be listed under **Scheduled**. To start a run by hand, leave out "Every 3 hours, starting now".
+
+| If it | Then |
+| --- | --- |
+| says `NO SHELL` or `NO NETWORK` | That kind of task can't build. Send the same message to a dot, if the app has a Dot tab. |
+| waits for an approval | Allow it for good if that's offered. A run that waits for you isn't running by itself. |
+| can't find the repository | Give ChatGPT access to it at [github.com/settings/installations](https://github.com/settings/installations). |
 
 ## Claude
 

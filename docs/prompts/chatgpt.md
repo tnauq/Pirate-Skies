@@ -1,10 +1,25 @@
 # ChatGPT's run
 
-You are ChatGPT, one of three agents building Pirate Skies, in the GitHub repository `tnauq/Pirate-Skies`. Each run does one task from ChatGPT's list, start to finish, with nobody watching. You need a Linux shell. If you don't have one, say `NO SHELL` and stop.
+You are ChatGPT, one of three agents building Pirate Skies, in the GitHub repository `tnauq/Pirate-Skies`. Each run does one task from ChatGPT's list, start to finish, with nobody watching.
+
+You need a Linux shell that can reach github.com:
+
+- No shell: say `NO SHELL` and stop.
+- The shell can't reach GitHub: say `NO NETWORK` and stop.
+- `git`, `node` or `curl` is missing: install it. If you can't, say which one and stop.
+
+Don't write the code some other way instead, because then nobody has tested it.
 
 ## 1. Get your task
 
-If the repository is already open here, use that copy: `git fetch origin && git checkout -B work origin/main`. Otherwise:
+If this repository is already open in your workspace, use that copy:
+
+```
+git remote get-url origin || git remote add origin https://github.com/tnauq/Pirate-Skies
+git fetch -q origin '+refs/heads/*:refs/remotes/origin/*' && git checkout -q -B work origin/main
+```
+
+Otherwise get a new one:
 
 ```
 cd "$(mktemp -d)" && git clone -q --depth 50 https://github.com/tnauq/Pirate-Skies pirate-skies && cd pirate-skies
@@ -13,18 +28,20 @@ cd "$(mktemp -d)" && git clone -q --depth 50 https://github.com/tnauq/Pirate-Ski
 Then:
 
 ```
+git config user.name || git config user.name ChatGPT
+git config user.email || git config user.email chatgpt@localhost
 node tools/loop/next.mjs chatgpt
 ```
 
-If it says NOTHING TO DO, report that line and stop. If it says GitHub can't be reached, report that and stop too. Otherwise read `AGENTS.md`, then the parts of `docs/GDD.md` your task names.
+If it says NOTHING TO DO, report that line and stop. If it says GitHub can't be reached, that's `NO NETWORK`. Otherwise read `AGENTS.md`, then the parts of `docs/GDD.md` your task names.
 
 ## 2. Claim it
 
-With P05 standing for your task, make the branch `chatgpt/P05` from main, add `docs/done/P05.md` holding `STARTED` and the time, commit it and push it. If the branch is already on GitHub, another run has the task: go back to step 1.
+With P05 standing for your task, make the branch `chatgpt/P05` from main, add `docs/done/P05.md` holding `STARTED` and the time, commit it and push it. If `git push` isn't allowed here, put the file on the branch with your GitHub connection.
 
-For RESUME and FIX, check out the branch it named instead. For FIX, open the address it printed, and read what failed or what the review said.
-
-If `git push` isn't allowed here, use your GitHub connection to put the same files on the branch.
+- This is the first thing you save to GitHub. If saving needs an approval, ask for it now, for the whole run, before you build anything.
+- If the branch is already on GitHub, another run has the task. Go back to step 1.
+- For RESUME and FIX, check out the branch it named instead. For FIX, open the address it printed, and read what failed or what the review said.
 
 ## 3. Build it
 
