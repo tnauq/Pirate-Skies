@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/look/toon.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/base = Color(0.0667, 0.5843, 0.4745, 1)
+shader_parameter/dark = Color(0.0706, 0.2196, 0.3294, 1)
+shader_parameter/trim = Color(0.6196, 0.8353, 0.2627, 1)
+shader_parameter/highlight = Color(1.0, 0.7412, 0.2706, 1)
+shader_parameter/glow = Color(0.3412, 0.9529, 0.9255, 1)
+shader_parameter/shadow = Color(0.0627, 0.2196, 0.4471, 1)
+shader_parameter/fog = Color(0.3569, 0.7647, 0.7333, 1)
