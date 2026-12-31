@@ -1,0 +1,33 @@
+name: Merge
+
+# Merges finished, checked work, so nothing waits for the owner to press a button. The rules are in tools/loop/merge.mjs.
+# To hold a pull request back, put the "hold" label on it.
+on:
+  schedule:
+    - cron: "7,27,47 * * * *"
+  workflow_run:
+    workflows: [Check]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  checks: read
+  actions: write
+
+concurrency:
+  group: merge
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: node tools/loop/merge.mjs

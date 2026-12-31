@@ -1,0 +1,11 @@
+# Godot
+.godot/
+/android/
+*.tmp
+
+# Builds and results
+/build/
+/results/
+node_modules/
+.DS_Store
+__pycache__/

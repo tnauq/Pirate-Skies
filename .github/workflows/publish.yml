@@ -1,0 +1,48 @@
+name: Publish
+
+# Tests main, builds the web version and puts it online, so the owner can play the newest version on a phone.
+# While main-check is red, tools/loop/merge.mjs lets in nothing but Claude's fixes.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: true
+
+jobs:
+  main-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: tools/setup.sh
+      - run: tools/check.sh
+      - name: Saved export template
+        uses: actions/cache@v6
+        with:
+          path: ~/.local/share/godot/export_templates
+          key: web-template-${{ hashFiles('tools/build_web.sh') }}
+      - run: tools/build_web.sh
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/web
+
+  # Needs Settings > Pages > Source set to "GitHub Actions", once.
+  deploy:
+    needs: main-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
