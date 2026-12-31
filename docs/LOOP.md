@@ -17,6 +17,15 @@ Claude, ChatGPT and Grok build the game side by side, each from its own list in 
 
 To stop one pull request, put the `hold` label on it. To stop everything, turn off **Merge** under Actions.
 
+An agent that gets stuck says so in its note, and the task goes to Claude.
+
+## Two settings this repository needs
+
+Set these once, in a browser. The GitHub app doesn't show them.
+
+1. **The web page:** [Settings > Pages](https://github.com/tnauq/Pirate-Skies/settings/pages), then set Source to **GitHub Actions**.
+2. **Reviews of Grok's work:** [Settings > Actions > General](https://github.com/tnauq/Pirate-Skies/settings/actions), then at the bottom tick **Allow GitHub Actions to create and approve pull requests** and save. Without it, Grok's work is merged without a review.
+
 ## Getting near 100% of each plan
 
 Look once a day, at the same time.

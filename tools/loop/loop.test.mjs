@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { audit, idIn, next, parse, summary } from './tasks.mjs';
 import { problems } from './lock.mjs';
 import { decide } from './merge.mjs';
-import { counts, isFinished } from './repo.mjs';
+import { counts, isFinished, stage } from './repo.mjs';
 
 const card = (id, owner, needs, folder, title = 'Something') => `### ${id} ${title}\n\n- **Owner:** ${owner}\n- **Needs:** ${needs}\n- **Folder:** \`${folder}\`\n- **Read:** The ship\n\nBuild:\n\n- A thing.\n\nDone when:\n\n- It works.\n`;
 const list = parse(['# Tasks', card('P01', 'Claude', 'nothing', 'game/ship/'), card('P02', 'Grok', 'nothing', 'game/hull/'), card('P03', 'Grok', 'P01, P02', 'game/ram/'),
@@ -93,4 +93,10 @@ test('a stranger\'s comment and an answered one don\'t hold it', () => {
   assert.equal(decide(ready({ pr: pr({ comments: [stranger, answered] }) })).merge, true);
 });
 test('a fix from Claude goes in while main is broken', () => assert.equal(decide(ready({ branch: 'claude/thread-1', pr: pr(), mainRed: true })).merge, true));
+test('a stuck task goes to Claude and isn\'t offered to its owner again', () => {
+  const s = state({ branches: [branch('grok/P02', { finished: false, stage: 'stuck', at: ago(9) })] });
+  assert.deepEqual(kinds(next(list, s, 'grok')), ['DO P05']);
+  assert.deepEqual(kinds(next(list, s, 'claude', 2)), ['HELP P02', 'DO P01']);
+});
+test('reads what a note says', () => assert.deepEqual(['STARTED now', 'STUCK\nwhy', 'DROPPED: trial', '# P02\nStuck on nothing.', ' ', null].map(stage), ['started', 'stuck', 'dropped', 'finished', null, null]));
 test('a note that only says STARTED isn\'t finished', () => { assert.equal(isFinished('STARTED 2026-12-31'), false); assert.equal(isFinished('# P02\nDone.'), true); assert.equal(isFinished(null), false); });

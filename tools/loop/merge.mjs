@@ -60,6 +60,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const main = (api(`repos/${repo}/commits/main/check-runs`).check_runs ?? []).filter(r => r.name === 'main-check' && r.status === 'completed')
     .sort((x, y) => new Date(y.completed_at) - new Date(x.completed_at))[0];
   const mainRed = main?.conclusion === 'failure';
+  const tidy = name => { try { execFileSync('gh', ['api', '-X', 'DELETE', `repos/${repo}/git/refs/heads/${name}`], { stdio: 'ignore' }); return true; } catch { return false; } };
+  for (const b of state.dropped) console.log(`${b.name}: Dropped${dry ? '' : tidy(b.name) ? ', and tidied away' : ', but it couldn\'t be tidied away'}.`);
   let merged = 0;
   for (const b of [...state.branches.filter(x => names.has(x.name)), ...extra]) {
     let line;
@@ -71,7 +73,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         // Naming the commit means nothing that arrived after the check can slip in.
         if (f.pr) api('-X', 'PUT', `repos/${repo}/pulls/${f.pr.number}/merge`, '-f', 'merge_method=squash', '-f', `commit_title=${title} (#${f.pr.number})`, '-f', `sha=${f.sha}`);
         else api('-X', 'POST', `repos/${repo}/merges`, '-f', 'base=main', '-f', `head=${f.sha}`, '-f', `commit_message=${title}`);
-        try { execFileSync('gh', ['api', '-X', 'DELETE', `repos/${repo}/git/refs/heads/${b.name}`]); } catch { /* It tidies up next time. */ }
+        tidy(b.name);
         merged++; line = 'Merged.';
       }
     } catch (e) { line = `Couldn't merge: ${String(e.stderr || e.message).trim().split('\n')[0]}`; }

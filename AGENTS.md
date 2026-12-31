@@ -13,6 +13,7 @@ It prints one task and the branch to use. Do that one. Don't pick from another l
 - **DO:** a new task.
 - **RESUME:** somebody started it and stopped. Carry on from its branch.
 - **FIX:** the check failed or a review left comments. Do this before anything new.
+- **HELP:** another agent got stuck, and its note says where. Only Claude gets these.
 - **NOTHING TO DO:** say why it says so, and stop. Don't invent work.
 
 ## How a task goes
@@ -24,6 +25,10 @@ It prints one task and the branch to use. Do that one. Don't pick from another l
 5. Replace the note `docs/done/<ID>.md` with the real one, in under 40 lines: what exists, how to use it, how each "Done when" line was checked, and what you decided yourself.
 6. Commit, then run `node tools/loop/lock.mjs`. It has to end with `LOCK PASSED`.
 7. Push the branch, and open a pull request titled `<ID>: <title>`. GitHub checks it, and merges it by itself about half an hour later.
+
+**Stuck after three honest tries?** Make `STUCK` the first line of the note, then say what you tried and what goes wrong. Push it all. Claude takes it from there.
+
+**Giving a task back?** Make `DROPPED` the first line of the note, with the reason. It goes back on the list and GitHub removes the branch.
 
 ## Rules
 

@@ -75,15 +75,17 @@ export function audit(tasks, gddHeadings = null) {
 /**
  * What an owner does next.
  * state: { done: Set of ids, doneToday: Set of ids, now: Date, pace: tasks a day or null,
- *          branches: [{ name, id, at: Date, started, finished, today, failed: reason or null }] }
+ *          branches: [{ name, id, at: Date, stage, started, finished, today, failed: reason or null }] }
  */
 export function next(tasks, state, owner, count = 1) {
   const jobs = [], byId = new Map(tasks.map(t => [t.id, t]));
   const mine = state.branches.filter(b => ownerOf(b.name) === owner && byId.has(b.id) && !state.done.has(b.id));
+  // Work somebody else couldn't finish goes to Claude, ahead of anything new.
+  if (owner === 'claude') for (const b of state.branches) if (b.stage === 'stuck' && byId.has(b.id) && !state.done.has(b.id)) jobs.push({ kind: 'HELP', task: byId.get(b.id), branch: b.name, why: `${ownerOf(b.name)} got stuck. docs/done/${b.id}.md on that branch says where.` });
   for (const b of mine) if (b.finished && b.failed) jobs.push({ kind: 'FIX', task: byId.get(b.id), branch: b.name, why: b.failed });
   for (const b of mine) {
     const hours = (state.now - b.at) / 3.6e6;
-    if (!b.finished && hours >= STALE_HOURS) jobs.push({ kind: 'RESUME', task: byId.get(b.id), branch: b.name, why: `Nothing was saved to it for ${Math.floor(hours)} hours.` });
+    if (!b.finished && b.stage !== 'stuck' && hours >= STALE_HOURS) jobs.push({ kind: 'RESUME', task: byId.get(b.id), branch: b.name, why: `Nothing was saved to it for ${Math.floor(hours)} hours.` });
   }
   const taken = new Set(state.branches.map(b => b.id));
   const list = tasks.filter(t => t.owner === owner && !state.done.has(t.id));

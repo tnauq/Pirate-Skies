@@ -7,7 +7,9 @@ const quiet = (...args) => { try { return git(...args); } catch { return ''; } }
 export const show = (ref, path) => { try { return git('show', `${ref}:${path}`); } catch { return null; } };
 
 const day = date => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' }).format(date);
-export const isFinished = note => note != null && note.trim() !== '' && !/^STARTED\b/.test(note.trim());
+/** What a task's note says about it: 'started', 'stuck', 'dropped' or 'finished'. Null if there's no note. */
+export const stage = note => note == null || note.trim() === '' ? null : note.trim().match(/^(STARTED|STUCK|DROPPED)\b/)?.[1].toLowerCase() ?? 'finished';
+export const isFinished = note => stage(note) === 'finished';
 
 /** owner/name of the repository on GitHub, or null. */
 export const slug = () => quiet('remote', 'get-url', 'origin').match(/github\.com[/:]([^/]+\/[^/]+?)(?:\.git)?$/)?.[1] ?? null;
@@ -30,9 +32,11 @@ export function read(now = new Date()) {
   const branches = quiet('for-each-ref', '--format=%(refname:lstrip=3)|%(objectname)|%(committerdate:iso-strict)', 'refs/remotes/origin').split('\n')
     .filter(l => l && !l.startsWith('main|') && !l.startsWith('HEAD|')).map(l => {
       const [name, sha, date] = l.split('|'), id = idIn(name), note = id && !done.has(id) ? show(`origin/${name}`, `docs/done/${id}.md`) : null;
-      return { name, sha, id, at: new Date(date), started: note != null, finished: isFinished(note), today: day(new Date(date)) === day(now), failed: null };
+      return { name, sha, id, at: new Date(date), stage: stage(note), started: note != null, finished: isFinished(note), today: day(new Date(date)) === day(now), failed: null };
     });
-  return { done, doneToday, branches: branches.filter(b => b.id), now, pace: null };
+  const ours = branches.filter(b => b.id);
+  // A dropped task is free again, so its branch doesn't count.
+  return { done, doneToday, branches: ours.filter(b => b.stage !== 'dropped'), dropped: ours.filter(b => b.stage === 'dropped'), now, pace: null };
 }
 
 /** Fills in `failed` for an owner's finished branches, from GitHub's public pages. Says nothing if it can't reach them. */

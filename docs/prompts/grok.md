@@ -42,7 +42,7 @@ git add -A && git commit -qm "P07: <title>"
 node tools/loop/lock.mjs
 ```
 
-They have to end with `CHECK PASSED` and `LOCK PASSED`. If they don't after three honest tries, put what's wrong in the note under the heading "Not finished", keep `STARTED` as its first line, send what you have, and say so in your report.
+They have to end with `CHECK PASSED` and `LOCK PASSED`. If they don't after three honest tries, make `STUCK` the first line of the note, say what you tried and what goes wrong, and send what you have. Claude takes it from there.
 
 ## 4. Send it
 
