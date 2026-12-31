@@ -1,0 +1,148 @@
+{
+  "jobs": [
+    {
+      "zone": "mesosphere",
+      "title": "Steal a bell clapper past a castle patrol",
+      "cargo": "bell clapper",
+      "trades": ["gold"]
+    },
+    {
+      "zone": "mesosphere",
+      "title": "Lift a weather vane off a cloud-city spire",
+      "cargo": "weather vane",
+      "trades": ["gold"]
+    },
+    {
+      "zone": "mesosphere",
+      "title": "Cut a banner from a castle keep",
+      "cargo": "castle banner",
+      "trades": ["gold"]
+    },
+    {
+      "zone": "mesosphere",
+      "title": "Take a brass compass from a plains outpost",
+      "cargo": "brass compass",
+      "trades": ["gold"]
+    },
+    {
+      "zone": "mesosphere",
+      "title": "Fetch a sealed mail bag from a city dock",
+      "cargo": "mail bag",
+      "trades": ["gold"]
+    },
+    {
+      "zone": "mesosphere",
+      "title": "Pinch a governor's pocket watch from a salon",
+      "cargo": "pocket watch",
+      "trades": ["gold"]
+    },
+    {
+      "zone": "troposphere",
+      "title": "Open a sluice in a storm and take the temple idol",
+      "cargo": "temple idol",
+      "trades": ["gold"]
+    },
+    {
+      "zone": "troposphere",
+      "title": "Haul a vine-choked gong from a waterfall shrine",
+      "cargo": "vine gong",
+      "trades": ["gold"]
+    },
+    {
+      "zone": "troposphere",
+      "title": "Pull a storm-glass from an overgrown observatory",
+      "cargo": "storm glass",
+      "trades": ["gold"]
+    },
+    {
+      "zone": "troposphere",
+      "title": "Cut a jade mask out of a jungle vault",
+      "cargo": "jade mask",
+      "trades": ["gold"]
+    },
+    {
+      "zone": "troposphere",
+      "title": "Take a rain-drum from a hanging shrine",
+      "cargo": "rain drum",
+      "trades": ["gold"]
+    },
+    {
+      "zone": "troposphere",
+      "title": "Lift a bronze serpent from a temple stair",
+      "cargo": "bronze serpent",
+      "trades": ["gold"]
+    },
+    {
+      "zone": "surface",
+      "title": "Lift a crucible out between jets of magma",
+      "cargo": "crucible",
+      "trades": ["gold", "space kit"]
+    },
+    {
+      "zone": "surface",
+      "title": "Prize a basalt ingot from a foundry slag heap",
+      "cargo": "basalt ingot",
+      "trades": ["gold"]
+    },
+    {
+      "zone": "surface",
+      "title": "Drag a heat-stone from a caldera shelf",
+      "cargo": "heat stone",
+      "trades": ["gold"]
+    },
+    {
+      "zone": "surface",
+      "title": "Take a fire-glass pane from a spire workshop",
+      "cargo": "fire glass",
+      "trades": ["gold"]
+    },
+    {
+      "zone": "surface",
+      "title": "Haul a slag-hammer from a surface forge",
+      "cargo": "slag hammer",
+      "trades": ["gold"]
+    },
+    {
+      "zone": "surface",
+      "title": "Lift a magma-sealed cask from a basalt quay",
+      "cargo": "magma cask",
+      "trades": ["gold"]
+    },
+    {
+      "zone": "space",
+      "title": "Swing behind a satellite to load an observatory lens",
+      "cargo": "observatory lens",
+      "trades": ["trophy", "chart"]
+    },
+    {
+      "zone": "space",
+      "title": "Hook a star-plate off a mini-moon",
+      "cargo": "star plate",
+      "trades": ["trophy", "chart"]
+    },
+    {
+      "zone": "space",
+      "title": "Cut a signal horn from a derelict station",
+      "cargo": "signal horn",
+      "trades": ["trophy", "chart"]
+    },
+    {
+      "zone": "space",
+      "title": "Take a void-compass from a satellite rack",
+      "cargo": "void compass",
+      "trades": ["trophy", "chart"]
+    },
+    {
+      "zone": "space",
+      "title": "Lift a moon-chart tube from an orbital dock",
+      "cargo": "moon chart",
+      "trades": ["trophy", "chart"]
+    },
+    {
+      "zone": "space",
+      "title": "Pull a silver eyepiece from a station cupola",
+      "cargo": "silver eyepiece",
+      "trades": ["trophy", "chart"]
+    }
+  ]
+}
