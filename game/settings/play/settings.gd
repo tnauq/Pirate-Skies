@@ -107,11 +107,11 @@ func _build() -> void:
 	add_child(sheet)
 	var root: VBoxContainer = VBoxContainer.new()
 	root.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	root.offset_left = 12.0
-	root.offset_top = 8.0
-	root.offset_right = -12.0
-	root.offset_bottom = -8.0
-	root.add_theme_constant_override("separation", 4)
+	root.offset_left = 8.0
+	root.offset_top = 4.0
+	root.offset_right = -8.0
+	root.offset_bottom = -4.0
+	root.add_theme_constant_override("separation", 2)
 	add_child(root)
 	_readout = Label.new()
 	_readout.name = "Readout"
@@ -122,6 +122,7 @@ func _build() -> void:
 		row.name = "Row%d" % i
 		row.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		row.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		row.add_theme_constant_override(&"outline_size", 0)
 		row.pressed.connect(tap.bind(i))
 		root.add_child(row)
 		_rows.append(row)

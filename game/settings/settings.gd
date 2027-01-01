@@ -4,7 +4,8 @@ extends RefCounted
 
 const PATH: String = "user://settings.json"
 const TEMP_PATH: String = "user://settings.json.tmp"
-const TEXT_STEPS: PackedIntArray = [20, 28, 36]
+const TEXT_STEPS: PackedInt32Array = [18, 24, 28]
+
 const LOOK_STEPS: PackedFloat32Array = [0.5, 1.0, 1.5, 2.0]
 
 var sound_volume: float = 1.0

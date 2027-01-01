@@ -28,7 +28,7 @@ func test_every_setting_is_still_there_after_a_restart() -> void:
 	equal(again.steady_horizon, false, "steady horizon on the line")
 	equal(again.text_size, 2, "text size")
 	equal(again.left_handed, true, "left-handed touch")
-	equal(again.text_pixels(), 36, "largest type is 36 px")
+	equal(again.text_pixels(), 28, "largest type is 28 px")
 
 
 func test_it_works_by_touch_alone_and_by_keyboard_alone() -> void:
@@ -62,18 +62,18 @@ func test_phone_picture_is_844_by_390_at_the_largest_text_size() -> void:
 	scene.call("_paint")
 	scene.size = Vector2(844, 390)
 	await ticks(2)
-	equal(int(scene.get("slot").text_pixels()), 36, "largest type")
+	equal(int(scene.get("slot").text_pixels()), 28, "largest type")
 	var readout: Label = scene.find_child("Readout", true, false)
 	check(readout != null, "the title is on the sheet")
 	if readout != null:
-		equal(readout.get_theme_font_size("font_size"), 36, "title uses the large size")
+		equal(readout.get_theme_font_size("font_size"), 28, "title uses the large size")
 		check(readout.size.x <= 844.0 and readout.size.y <= 390.0, "title fits the phone")
 	for i: int in 7:
 		var row: Button = scene.find_child("Row%d" % i, true, false)
 		check(row != null, "row %d is on the sheet" % i)
 		if row == null:
 			continue
-		equal(row.get_theme_font_size("font_size"), 36, "row %d uses the large size" % i)
+		equal(row.get_theme_font_size("font_size"), 28, "row %d uses the large size" % i)
 		check(row.size.x <= 844.0, "row %d width fits" % i)
 		check(row.position.y + row.size.y <= 390.0 + 1.0, "row %d stays on the phone" % i)
 	var photo: Image = scene.call("picture") as Image
