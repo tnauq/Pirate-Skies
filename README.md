@@ -4,6 +4,7 @@ A first-person steampunk piracy game. Work an airship by hand, swing on its grap
 
 [Play the newest version](https://tnauq.github.io/Pirate-Skies/) in a browser, on a phone too.
 
+- [February 1 competition demo and January checkpoints](docs/DEMO.md)
 - [The design](docs/GDD.md)
 - [The tasks](docs/TASKS.md)
 - [How the loop that builds it works](docs/LOOP.md)
