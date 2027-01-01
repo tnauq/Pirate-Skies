@@ -1,5 +1,5 @@
 extends RefCounted
-## A jungle altar block with a slab top.
+## A jungle altar: tapered base, offering slab and a shallow bowl.
 
 const PALETTE: Material = preload("res://game/look/troposphere.tres")
 const I := LowPoly.Ink
@@ -9,15 +9,21 @@ func build(seed: int) -> StaticBody3D:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed
 	var pen := LowPoly.new()
-	var wide: float = rng.randf_range(1.1, 1.6)
-	var deep: float = rng.randf_range(0.7, 1.05)
-	var high: float = rng.randf_range(0.7, 1.05)
-	_box(pen, Vector3(0.0, high * 0.5, 0.0), Vector3(wide, high, deep), I.BASE)
-	_box(pen, Vector3(0.0, high + 0.07, 0.0), Vector3(wide + 0.22, 0.14, deep + 0.22), I.TRIM)
-	var horn: float = rng.randf_range(0.18, 0.32)
-	_box(pen, Vector3(-wide * 0.38, high + 0.14 + horn * 0.5, -deep * 0.32), Vector3(0.12, horn, 0.12), I.DARK)
-	_box(pen, Vector3(wide * 0.38, high + 0.14 + horn * 0.5, -deep * 0.32), Vector3(0.12, horn, 0.12), I.DARK)
-	_box(pen, Vector3(0.0, high + 0.2, 0.05), Vector3(wide * 0.28, 0.08, deep * 0.28), I.GLOW)
+	var foot: float = rng.randf_range(0.85, 1.15)
+	var high: float = rng.randf_range(0.75, 1.05)
+	var top_r: float = foot * rng.randf_range(0.62, 0.75)
+	_taper(pen, Vector3.ZERO, foot, top_r, high, 6, I.BASE)
+	_taper(pen, Vector3(0.0, high, 0.0), top_r * 1.35, top_r * 1.28, 0.12, 6, I.TRIM)
+	var step_h: float = rng.randf_range(0.16, 0.24)
+	pen.face(PackedVector3Array([
+		Vector3(-0.35, step_h, foot * 0.7), Vector3(-0.35, step_h, foot * 1.05),
+		Vector3(0.35, step_h, foot * 1.05), Vector3(0.35, step_h, foot * 0.7),
+	]), I.DARK)
+	pen.face(PackedVector3Array([
+		Vector3(-0.35, 0.0, foot * 1.05), Vector3(0.35, 0.0, foot * 1.05),
+		Vector3(0.35, step_h, foot * 1.05), Vector3(-0.35, step_h, foot * 1.05),
+	]), I.DARK)
+	_bowl(pen, Vector3(0.0, high + 0.14, 0.0), rng.randf_range(0.22, 0.32))
 	var body: StaticBody3D = pen.build(PALETTE)
 	body.name = "Altar"
 	var hook := Marker3D.new()
@@ -27,19 +33,27 @@ func build(seed: int) -> StaticBody3D:
 	return body
 
 
-func _box(pen: LowPoly, at: Vector3, size: Vector3, ink: LowPoly.Ink) -> void:
-	var hx: float = size.x * 0.5
-	var hy: float = size.y * 0.5
-	var hz: float = size.z * 0.5
-	var c: Array[Vector3] = [
-		at + Vector3(-hx, -hy, -hz), at + Vector3(hx, -hy, -hz),
-		at + Vector3(hx, -hy, hz), at + Vector3(-hx, -hy, hz),
-		at + Vector3(-hx, hy, -hz), at + Vector3(hx, hy, -hz),
-		at + Vector3(hx, hy, hz), at + Vector3(-hx, hy, hz),
-	]
-	pen.face(PackedVector3Array([c[0], c[3], c[2], c[1]]), ink)
-	pen.face(PackedVector3Array([c[4], c[5], c[6], c[7]]), ink)
-	pen.face(PackedVector3Array([c[0], c[1], c[5], c[4]]), ink)
-	pen.face(PackedVector3Array([c[1], c[2], c[6], c[5]]), ink)
-	pen.face(PackedVector3Array([c[2], c[3], c[7], c[6]]), ink)
-	pen.face(PackedVector3Array([c[3], c[0], c[4], c[7]]), ink)
+func _taper(pen: LowPoly, at: Vector3, r0: float, r1: float, height: float, sides: int, ink: LowPoly.Ink) -> void:
+	var bottom := PackedVector3Array()
+	var top := PackedVector3Array()
+	for i: int in sides:
+		var t: float = TAU * float(i) / float(sides)
+		bottom.append(at + Vector3(cos(t) * r0, 0.0, sin(t) * r0))
+		top.append(at + Vector3(cos(t) * r1, height, sin(t) * r1))
+	var under := bottom.duplicate()
+	under.reverse()
+	pen.face(under, I.DARK)
+	pen.band(bottom, top, ink)
+	pen.face(top, ink)
+
+
+func _bowl(pen: LowPoly, at: Vector3, radius: float) -> void:
+	var rim := PackedVector3Array()
+	var well := PackedVector3Array()
+	for i: int in 6:
+		var t: float = TAU * float(i) / 6.0
+		rim.append(at + Vector3(cos(t) * radius, 0.08, sin(t) * radius))
+		well.append(at + Vector3(cos(t) * radius * 0.45, 0.0, sin(t) * radius * 0.45))
+	pen.face(well, I.GLOW)
+	pen.band(well, rim, I.TRIM)
+	pen.face(rim, I.LIGHT)
