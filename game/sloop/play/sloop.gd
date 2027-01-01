@@ -1,6 +1,6 @@
 extends Node3D
 
-const FOCUS := Vector3(0,4,0)
+const FOCUS := Vector3(0,-2.35,0)
 var camera: Camera3D
 var angle := 0.4
 var distant := false
@@ -26,6 +26,6 @@ func _process(delta: float) -> void:
 		place_camera()
 
 func place_camera() -> void:
-	var offset := Vector3(-300,0,0) if distant else Vector3(-21,9,0).rotated(Vector3.UP,angle)
+	var offset := Vector3(-300,0,0) if distant else Vector3(-34,5,0).rotated(Vector3.UP,angle)
 	camera.position = FOCUS + offset
 	camera.look_at(FOCUS)

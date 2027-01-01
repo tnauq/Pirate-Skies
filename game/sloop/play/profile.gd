@@ -19,7 +19,7 @@ func render() -> void:
 		depth.fill(INF)
 		image.fill(camera.environment.background_color)
 		for part: Node in sample.get_node("Sloop").get_children():
-			if part is MeshInstance3D:
+			if part is MeshInstance3D and part.visible:
 				draw_mesh(part,camera)
 		var path := "user://sloop-" + label + ".png"
 		print(ProjectSettings.globalize_path(path))
@@ -32,7 +32,7 @@ func draw_mesh(part: MeshInstance3D, camera: Camera3D) -> void:
 	var mat := part.mesh.surface_get_material(0) as ShaderMaterial
 	var arrays := part.mesh.surface_get_arrays(0)
 	var colors: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
-	var faces := part.mesh.get_faces()
+	var faces := part.global_transform * part.mesh.get_faces()
 	var lens := SIZE.y * 0.5 / tan(deg_to_rad(camera.fov/2))
 	for i: int in range(0,faces.size(),3):
 		var normal := (faces[i+2]-faces[i]).cross(faces[i+1]-faces[i]).normalized()
