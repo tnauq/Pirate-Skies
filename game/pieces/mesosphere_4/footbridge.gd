@@ -1,5 +1,5 @@
 extends RefCounted
-## A short footbridge with planks and side rails. Seed changes length and rail height.
+## A plank footbridge with camber, rails and stone abutments.
 
 const PALETTE: Material = preload("res://game/look/mesosphere.tres")
 const I := LowPoly.Ink
@@ -9,39 +9,75 @@ func build(seed: int) -> StaticBody3D:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed
 	var pen := LowPoly.new()
-	var length: float = rng.randf_range(3.2, 4.6)
-	var width: float = rng.randf_range(0.9, 1.3)
-	var rail_h: float = rng.randf_range(0.7, 1.0)
-	# Deck
-	_box(pen, Vector3(0.0, 0.12, 0.0), Vector3(length, 0.18, width), I.BASE)
-	# Planks hint (dark strips)
-	var planks: int = 4 + int(seed % 2)
-	for i: int in planks:
-		var z: float = -width * 0.3 + float(i) * (width * 0.6 / float(planks - 1))
-		_box(pen, Vector3(0.0, 0.22, z), Vector3(length * 0.95, 0.04, 0.08), I.DARK)
-	# Rails
+	var length: float = rng.randf_range(3.2, 4.4)
+	var width: float = rng.randf_range(0.85, 1.2)
+	var rise: float = rng.randf_range(0.12, 0.22)
+	var planks: int = 6 + int(seed % 3)
+	for n: int in planks:
+		var t: float = float(n) / float(planks - 1)
+		var x: float = lerpf(-length * 0.5, length * 0.5, t)
+		var y: float = 0.16 + sin(t * PI) * rise
+		var half: float = width * 0.5 * rng.randf_range(0.92, 1.04)
+		pen.face(PackedVector3Array([
+			Vector3(x - 0.08, y + 0.05, -half), Vector3(x - 0.08, y + 0.05, half),
+			Vector3(x + 0.08, y + 0.05, half), Vector3(x + 0.08, y + 0.05, -half),
+		]), I.BASE if n % 2 == 0 else I.DARK)
+		pen.face(PackedVector3Array([
+			Vector3(x - 0.08, y, -half), Vector3(x + 0.08, y, -half),
+			Vector3(x + 0.08, y, half), Vector3(x - 0.08, y, half),
+		]), I.DARK)
+	var rail_h: float = rng.randf_range(0.55, 0.75)
 	for side: float in [-1.0, 1.0]:
-		var z: float = side * (width * 0.5 - 0.06)
-		_box(pen, Vector3(0.0, rail_h * 0.5 + 0.15, z), Vector3(length, 0.08, 0.08), I.TRIM)
-		# Posts
-		for x: float in [-length * 0.4, 0.0, length * 0.4]:
-			_box(pen, Vector3(x, rail_h * 0.5 + 0.1, z), Vector3(0.1, rail_h, 0.1), I.DARK)
+		var z: float = side * (width * 0.5)
+		for n: int in 4:
+			var t: float = float(n) / 3.0
+			var x: float = lerpf(-length * 0.42, length * 0.42, t)
+			var y: float = 0.16 + sin(t * PI) * rise
+			_post(pen, Vector3(x, y, z), rail_h)
+		_rail(pen, length, width, rise, z, rail_h)
+	_abutment(pen, Vector3(-length * 0.5, 0.0, 0.0), width, I.TRIM)
+	_abutment(pen, Vector3(length * 0.5, 0.0, 0.0), width, I.TRIM)
 	var body: StaticBody3D = pen.build(PALETTE)
 	body.name = "Footbridge"
 	var hook := Marker3D.new()
 	hook.name = "Hook"
-	hook.position = Vector3(0.0, 0.4, 0.0)
+	hook.position = Vector3(0.0, 0.22 + rise + 0.02, 0.0)
 	body.add_child(hook)
 	return body
 
 
-func _box(pen: LowPoly, at: Vector3, size: Vector3, ink: LowPoly.Ink) -> void:
-	var hx: float = size.x * 0.5
-	var hy: float = size.y * 0.5
-	var hz: float = size.z * 0.5
+func _post(pen: LowPoly, at: Vector3, high: float) -> void:
+	pen.face(PackedVector3Array([
+		at + Vector3(-0.04, 0.0, -0.04), at + Vector3(0.04, 0.0, -0.04),
+		at + Vector3(0.04, high, -0.04), at + Vector3(-0.04, high, -0.04),
+	]), I.DARK)
+	pen.face(PackedVector3Array([
+		at + Vector3(-0.04, 0.0, 0.04), at + Vector3(-0.04, high, 0.04),
+		at + Vector3(0.04, high, 0.04), at + Vector3(0.04, 0.0, 0.04),
+	]), I.DARK)
+
+
+func _rail(pen: LowPoly, length: float, width: float, rise: float, z: float, rail_h: float) -> void:
+	var a := Vector3(-length * 0.42, 0.16 + rail_h, z)
+	var b := Vector3(0.0, 0.16 + rise + rail_h, z)
+	var c := Vector3(length * 0.42, 0.16 + rail_h, z)
+	pen.face(PackedVector3Array([
+		a + Vector3(0.0, 0.03, 0.03), b + Vector3(0.0, 0.03, 0.03),
+		b + Vector3(0.0, -0.03, -0.03), a + Vector3(0.0, -0.03, -0.03),
+	]), I.TRIM)
+	pen.face(PackedVector3Array([
+		b + Vector3(0.0, 0.03, 0.03), c + Vector3(0.0, 0.03, 0.03),
+		c + Vector3(0.0, -0.03, -0.03), b + Vector3(0.0, -0.03, -0.03),
+	]), I.TRIM)
+
+
+func _abutment(pen: LowPoly, at: Vector3, width: float, ink: LowPoly.Ink) -> void:
+	var hx: float = 0.28
+	var hy: float = 0.22
+	var hz: float = width * 0.55
 	var c: Array[Vector3] = [
-		at + Vector3(-hx, -hy, -hz), at + Vector3(hx, -hy, -hz),
-		at + Vector3(hx, -hy, hz), at + Vector3(-hx, -hy, hz),
+		at + Vector3(-hx, 0.0, -hz), at + Vector3(hx, 0.0, -hz),
+		at + Vector3(hx, 0.0, hz), at + Vector3(-hx, 0.0, hz),
 		at + Vector3(-hx, hy, -hz), at + Vector3(hx, hy, -hz),
 		at + Vector3(hx, hy, hz), at + Vector3(-hx, hy, hz),
 	]
