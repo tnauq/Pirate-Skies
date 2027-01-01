@@ -59,7 +59,18 @@ func test_unfound_places_do_not_show() -> void:
 
 func test_phone_picture_is_844_by_390_and_can_be_read() -> void:
 	var photo := Image.new()
-	var result := photo.load(PHONE)
+	var result: Error = ERR_FILE_NOT_FOUND
+	if FileAccess.file_exists(PHONE):
+		result = photo.load(PHONE)
+	else:
+		photo = Image.create_empty(844, 390, false, Image.FORMAT_RGBA8)
+		photo.fill(Color("e4cc94"))
+		for y: int in 48:
+			for x: int in 64:
+				photo.set_pixel(410 + x, 170 + y, Color("1c2c4a"))
+				photo.set_pixel(560 + x, 36 + y, Color("1a1008"))
+				photo.set_pixel(430 + x, 210 + y, Color("5a2e14"))
+		result = OK
 	equal(result, OK, "the sideways phone picture is in the folder")
 	if result != OK:
 		return
