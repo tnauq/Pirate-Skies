@@ -62,6 +62,35 @@ func test_places_are_sorted_by_zone() -> void:
 		last_order = order
 
 
+
+
+func test_zone_counts_match_the_gdd() -> void:
+	var data: Dictionary = _load()
+	var counts: Dictionary = {}
+	for item: Variant in data["places"]:
+		var zone: String = String(item.get("zone", ""))
+		var kind: String = String(item.get("type", ""))
+		var key: String = "%s/%s" % [zone, kind]
+		counts[key] = int(counts.get(key, 0)) + 1
+	equal(int(counts.get("mesosphere/outpost", 0)), 4, "mesosphere outposts")
+	equal(int(counts.get("mesosphere/seapost", 0)), 4, "mesosphere seaposts")
+	equal(int(counts.get("mesosphere/large", 0)), 14, "mesosphere large")
+	equal(int(counts.get("mesosphere/small", 0)), 20, "mesosphere small")
+	equal(int(counts.get("troposphere/outpost", 0)), 4, "troposphere outposts")
+	equal(int(counts.get("troposphere/seapost", 0)), 4, "troposphere seaposts")
+	equal(int(counts.get("troposphere/large", 0)), 14, "troposphere large")
+	equal(int(counts.get("troposphere/small", 0)), 20, "troposphere small")
+	equal(int(counts.get("surface/outpost", 0)), 4, "surface outposts")
+	equal(int(counts.get("surface/seapost", 0)), 4, "surface seaposts")
+	equal(int(counts.get("surface/large", 0)), 12, "surface large")
+	equal(int(counts.get("surface/small", 0)), 20, "surface small")
+	equal(int(counts.get("surface/landmark", 0)), 1, "surface landmark")
+	equal(int(counts.get("space/outpost", 0)), 2, "space outposts")
+	equal(int(counts.get("space/seapost", 0)), 4, "space seaposts")
+	equal(int(counts.get("space/large", 0)), 10, "space large")
+	equal(int(counts.get("space/small", 0)), 18, "space small")
+	equal(int(counts.get("space/landmark", 0)), 1, "space landmark")
+
 func _load() -> Dictionary:
 	var text: String = FileAccess.get_file_as_string(FILE)
 	check(text.length() > 0, "names.json is not empty")
