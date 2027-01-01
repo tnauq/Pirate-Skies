@@ -91,8 +91,10 @@ func _try(path: String) -> bool:
 func _looks_good(text: String) -> bool:
 	if text.is_empty():
 		return false
-	var parsed: Variant = JSON.parse_string(text)
-	return parsed is Dictionary
+	var parser: JSON = JSON.new()
+	if parser.parse(text) != OK:
+		return false
+	return parser.data is Dictionary
 
 
 func _from_data(data: Dictionary) -> void:
