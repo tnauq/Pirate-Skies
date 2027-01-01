@@ -76,7 +76,7 @@ func warning_needle() -> float:
 func zone() -> String:
 	if amount < ZONE_BAND:
 		return "surface"
-	if amount < ZONE_BAND * 2.0:
+	if amount <= ZONE_BAND * 2.0:
 		return "troposphere"
 	if amount < ZONE_BAND * 3.0:
 		return "mesosphere"
