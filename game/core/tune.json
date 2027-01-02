@@ -33,6 +33,10 @@
     "leaving.rejoin_minutes": 10.0
   },
   "proposed": {
+    "ship.notch": 0.04,
+    "ship.turn_degrees": 32.0,
+    "ship.wheel_rate": 0.8,
+    "ship.cut_steering": 0.12,
     "boiler.fall_pull": 7.0,
     "boiler.brake": 7.0,
     "cannon.gravity": 9.8,
