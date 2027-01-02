@@ -40,6 +40,9 @@ func _ready() -> void:
 	Block.block(self,TOP,Vector3(11,.6,.6),"d78a38")
 	Block.block(self,Vector3(0,-.3,3),Vector3(5,.6,6),"aa6742")
 	cable = Block.block(self,TOP,Vector3.ONE,"ffbc32")
+	# This drill uses a shadowless sun. Skip unused caster submissions.
+	for part: MeshInstance3D in find_children("*","MeshInstance3D",true,false):
+		part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var layer := CanvasLayer.new()
 	add_child(layer)
 	layer.add_child(label)
