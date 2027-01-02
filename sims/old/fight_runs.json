@@ -1,0 +1,322 @@
+{
+ "ram_hits_of_4000": {
+  "None": 3766,
+  "4": 3615,
+  "3": 2967,
+  "2": 1216,
+  "1": 106
+ },
+ "values": {
+  "speed": 12.0,
+  "turn": 8.0,
+  "climb": 2.0,
+  "descend": 4.0,
+  "boost": 7.0,
+  "can": 4.0,
+  "cans": 3,
+  "load": 3.0,
+  "drop": 14.0,
+  "acc": 7.0,
+  "muzzle": 65.0,
+  "grav": 10.0,
+  "up": 10.0,
+  "down": 85.0,
+  "yaw": 55.0,
+  "rng": 120.0,
+  "reload": 5.0,
+  "hit0": 0.65,
+  "hit1": 0.35,
+  "hull": 4.0,
+  "breach": 2.0,
+  "pump": 8.0,
+  "patch": 5.0,
+  "walk": 2.0,
+  "flee_at": 65.0,
+  "escape": 60.0,
+  "limit": 900.0
+ },
+ "varied_15_percent": [
+  "speed",
+  "turn",
+  "climb",
+  "boost",
+  "drop",
+  "yaw",
+  "rng",
+  "reload",
+  "hit0",
+  "breach",
+  "pump",
+  "patch",
+  "walk"
+ ],
+ "rows": [
+  {
+   "run": "v2 crew 1, range 120, gap 0",
+   "fights": 1000,
+   "gap": 0,
+   "crew": 1,
+   "changed": {
+    "rng": 120.0
+   },
+   "counts": {
+    "higher escapes": 140,
+    "lower sinks higher": 291,
+    "lower escapes": 140,
+    "timeout, still shooting": 56,
+    "higher sinks lower": 300,
+    "timeout, no firing angle": 73
+   },
+   "minutes": 7.4,
+   "oneway_high_s": 27,
+   "oneway_low_s": 27,
+   "lower_got_a_shot": 959
+  },
+  {
+   "run": "v2 crew 1, range 120, gap 20",
+   "fights": 1000,
+   "gap": 20,
+   "crew": 1,
+   "changed": {
+    "rng": 120.0
+   },
+   "counts": {
+    "lower escapes": 100,
+    "higher sinks lower": 528,
+    "timeout, still shooting": 297,
+    "timeout, no firing angle": 65,
+    "lower sinks higher": 10
+   },
+   "minutes": 10.3,
+   "oneway_high_s": 105,
+   "oneway_low_s": 1,
+   "lower_got_a_shot": 523
+  },
+  {
+   "run": "v2 crew 1, range 120, gap 50",
+   "fights": 1000,
+   "gap": 50,
+   "crew": 1,
+   "changed": {
+    "rng": 120.0
+   },
+   "counts": {
+    "timeout, still shooting": 262,
+    "lower escapes": 124,
+    "higher sinks lower": 531,
+    "timeout, no firing angle": 80,
+    "lower sinks higher": 2,
+    "higher escapes": 1
+   },
+   "minutes": 10.2,
+   "oneway_high_s": 102,
+   "oneway_low_s": 1,
+   "lower_got_a_shot": 528
+  },
+  {
+   "run": "v2 crew 1, range 350, gap 0",
+   "fights": 1000,
+   "gap": 0,
+   "crew": 1,
+   "changed": {
+    "rng": 350.0
+   },
+   "counts": {
+    "higher sinks lower": 437,
+    "lower sinks higher": 467,
+    "timeout, no firing angle": 32,
+    "lower escapes": 33,
+    "timeout, still shooting": 19,
+    "higher escapes": 12
+   },
+   "minutes": 4.4,
+   "oneway_high_s": 33,
+   "oneway_low_s": 34,
+   "lower_got_a_shot": 991
+  },
+  {
+   "run": "v2 crew 1, range 350, gap 20",
+   "fights": 1000,
+   "gap": 20,
+   "crew": 1,
+   "changed": {
+    "rng": 350.0
+   },
+   "counts": {
+    "higher sinks lower": 913,
+    "lower sinks higher": 57,
+    "timeout, no firing angle": 21,
+    "lower escapes": 6,
+    "timeout, still shooting": 1,
+    "higher escapes": 2
+   },
+   "minutes": 4.0,
+   "oneway_high_s": 92,
+   "oneway_low_s": 7,
+   "lower_got_a_shot": 730
+  },
+  {
+   "run": "v2 crew 1, range 350, gap 50",
+   "fights": 1000,
+   "gap": 50,
+   "crew": 1,
+   "changed": {
+    "rng": 350.0
+   },
+   "counts": {
+    "higher sinks lower": 945,
+    "lower sinks higher": 34,
+    "timeout, no firing angle": 10,
+    "timeout, still shooting": 2,
+    "lower escapes": 7,
+    "higher escapes": 2
+   },
+   "minutes": 3.9,
+   "oneway_high_s": 95,
+   "oneway_low_s": 4,
+   "lower_got_a_shot": 623
+  },
+  {
+   "run": "v2 crew 2, range 120, gap 0",
+   "fights": 1000,
+   "gap": 0,
+   "crew": 2,
+   "changed": {
+    "rng": 120.0
+   },
+   "counts": {
+    "timeout, still shooting": 137,
+    "lower escapes": 426,
+    "higher escapes": 401,
+    "timeout, no firing angle": 36
+   },
+   "minutes": 8.2,
+   "oneway_high_s": 5,
+   "oneway_low_s": 5,
+   "lower_got_a_shot": 963
+  },
+  {
+   "run": "v2 crew 2, range 120, gap 20",
+   "fights": 1000,
+   "gap": 20,
+   "crew": 2,
+   "changed": {
+    "rng": 120.0
+   },
+   "counts": {
+    "lower escapes": 687,
+    "timeout, no firing angle": 56,
+    "timeout, still shooting": 257
+   },
+   "minutes": 9.5,
+   "oneway_high_s": 100,
+   "oneway_low_s": 0,
+   "lower_got_a_shot": 453
+  },
+  {
+   "run": "v2 crew 2, range 120, gap 50",
+   "fights": 1000,
+   "gap": 50,
+   "crew": 2,
+   "changed": {
+    "rng": 120.0
+   },
+   "counts": {
+    "lower escapes": 712,
+    "timeout, still shooting": 237,
+    "timeout, no firing angle": 49,
+    "higher sinks lower": 1,
+    "higher escapes": 1
+   },
+   "minutes": 9.4,
+   "oneway_high_s": 100,
+   "oneway_low_s": 0,
+   "lower_got_a_shot": 460
+  },
+  {
+   "run": "v2 crew 2, range 350, gap 0",
+   "fights": 1000,
+   "gap": 0,
+   "crew": 2,
+   "changed": {
+    "rng": 350.0
+   },
+   "counts": {
+    "higher sinks lower": 108,
+    "lower sinks higher": 116,
+    "timeout, no firing angle": 540,
+    "lower escapes": 108,
+    "higher escapes": 120,
+    "timeout, still shooting": 8
+   },
+   "minutes": 10.2,
+   "oneway_high_s": 13,
+   "oneway_low_s": 13,
+   "lower_got_a_shot": 992
+  },
+  {
+   "run": "v2 crew 2, range 350, gap 20",
+   "fights": 1000,
+   "gap": 20,
+   "crew": 2,
+   "changed": {
+    "rng": 350.0
+   },
+   "counts": {
+    "timeout, no firing angle": 450,
+    "lower escapes": 321,
+    "higher sinks lower": 205,
+    "timeout, still shooting": 24
+   },
+   "minutes": 8.9,
+   "oneway_high_s": 88,
+   "oneway_low_s": 0,
+   "lower_got_a_shot": 465
+  },
+  {
+   "run": "v2 crew 2, range 350, gap 50",
+   "fights": 1000,
+   "gap": 50,
+   "crew": 2,
+   "changed": {
+    "rng": 350.0
+   },
+   "counts": {
+    "lower escapes": 282,
+    "timeout, no firing angle": 480,
+    "higher sinks lower": 227,
+    "timeout, still shooting": 11
+   },
+   "minutes": 9.2,
+   "oneway_high_s": 88,
+   "oneway_low_s": 0,
+   "lower_got_a_shot": 479
+  }
+ ],
+ "ram": {
+  "3 breaches, crew 1, 0 open, pressure 0": true,
+  "3 breaches, crew 1, 0 open, pressure 20": true,
+  "3 breaches, crew 1, 0 open, pressure 30": false,
+  "3 breaches, crew 1, 1 open, pressure 0": false,
+  "3 breaches, crew 1, 1 open, pressure 20": false,
+  "3 breaches, crew 1, 1 open, pressure 30": false,
+  "3 breaches, crew 2, 0 open, pressure 0": true,
+  "3 breaches, crew 2, 0 open, pressure 20": true,
+  "3 breaches, crew 2, 0 open, pressure 30": false,
+  "3 breaches, crew 2, 1 open, pressure 0": true,
+  "3 breaches, crew 2, 1 open, pressure 20": true,
+  "3 breaches, crew 2, 1 open, pressure 30": false,
+  "2 breaches, crew 1, 0 open, pressure 0": true,
+  "2 breaches, crew 1, 0 open, pressure 20": true,
+  "2 breaches, crew 1, 0 open, pressure 30": true,
+  "2 breaches, crew 1, 1 open, pressure 0": true,
+  "2 breaches, crew 1, 1 open, pressure 20": true,
+  "2 breaches, crew 1, 1 open, pressure 30": false,
+  "2 breaches, crew 2, 0 open, pressure 0": true,
+  "2 breaches, crew 2, 0 open, pressure 20": true,
+  "2 breaches, crew 2, 0 open, pressure 30": true,
+  "2 breaches, crew 2, 1 open, pressure 0": true,
+  "2 breaches, crew 2, 1 open, pressure 20": true,
+  "2 breaches, crew 2, 1 open, pressure 30": false
+ }
+}
