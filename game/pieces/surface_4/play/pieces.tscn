@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/pieces/surface_4/play/pieces.gd" id="1"]
+
+[node name="Pieces" type="Node3D"]
+script = ExtResource("1")
