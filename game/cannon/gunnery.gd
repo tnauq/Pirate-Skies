@@ -52,11 +52,14 @@ func _ready() -> void:
 		guns[side] = gun
 		gun.aim(side*90,-30)
 		gun.fired.connect(launch.bind(side))
-		var other: Node3D = SLOOP.instantiate()
+		var other := range_target()
 		add_child(other)
 		other.position = Vector3(54*side,-50,-12)
 		targets[side] = other
 		hulls[side] = Hull.new()
+	# This drill uses a shadowless sun. Skip unused caster submissions.
+	for part: MeshInstance3D in find_children("*","MeshInstance3D",true,false):
+		part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var ui := CanvasLayer.new()
 	add_child(ui)
 	ui.add_child(sight)
@@ -102,7 +105,11 @@ func launch(start: Vector3, velocity: Vector3, side: int) -> void:
 	rounds.append(CannonFlight.new(start,velocity,drift,0,side+2))
 	sides.append(side)
 	var trace := MeshInstance3D.new()
-	trace.mesh = SphereMesh.new()
+	var ball := SphereMesh.new()
+	ball.radial_segments = 10
+	ball.rings = 5
+	trace.mesh = ball
+	trace.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	trace.scale = Vector3.ONE*.48
 	add_child(trace)
 	trace.position = start
@@ -162,3 +169,32 @@ func _physics_process(dt: float) -> void:
 			rounds.remove_at(i)
 			sides.remove_at(i)
 	status.text = "%s    •    Stock %d    •    Hands %s\n%s"%[info,stock.count,hands.held if hands.held else "empty",message]
+
+# Distant training hulls need the same dimensions, without working stations.
+func range_target() -> Node3D:
+	var pen := LowPoly.new()
+	var rim := PackedVector3Array()
+	for p: Vector2 in [Vector2(2.8,4),Vector2(2,7.5),Vector2(-2,7.5),Vector2(-2.8,4),
+			Vector2(-2.8,-4),Vector2(0,-7.5),Vector2(2.8,-4)]:
+		rim.append(Vector3(p.x,0,p.y))
+	var seam := PackedVector3Array()
+	var keel := PackedVector3Array()
+	for v: Vector3 in rim:
+		seam.append(v+Vector3.DOWN*.45)
+		keel.append(Vector3(v.x*.42,-2.9,v.z*.85))
+	pen.band(keel,seam,LowPoly.Ink.DARK)
+	pen.band(seam,rim,LowPoly.Ink.LIGHT)
+	pen.face(rim,LowPoly.Ink.BASE)
+	keel.reverse()
+	pen.face(keel,LowPoly.Ink.DARK)
+	for side: int in [-1,1]:
+		var wing := PackedVector3Array([Vector3(0,.25,-4),Vector3(5*side,.8,3),Vector3(0,1.2,2)])
+		if side<0:
+			wing.reverse()
+		pen.face(wing,LowPoly.Ink.TRIM)
+		wing.reverse()
+		pen.face(wing,LowPoly.Ink.TRIM)
+	var body := pen.build(preload("res://game/look/troposphere.tres"))
+	body.collision_layer = 0
+	body.collision_mask = 0
+	return body
