@@ -2,6 +2,10 @@
 
 A first-person steampunk piracy game in the sky, made in Godot 4.8. Three agents build it: Claude, ChatGPT and Grok. Each has its own list of tasks. James owns the game.
 
+## February 1 competition focus
+
+Read the [demo scope](docs/GDD.md#competition-demo) before claiming work. Through February 1, 2027, keep new DO claims to P01–P30 and P71 for flight, the bell theft, combat and phone performance. The selector covers the full roadmap. If it offers only later work, report it as deferred and stop before claiming. Keep existing claims, fixes, ownership and review rules intact. See the [production plan](docs/DEMO.md) for priorities.
+
 ## Your next task
 
 ```

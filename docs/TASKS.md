@@ -1,5 +1,7 @@
 # Tasks
 
+Through February 1, 2027, follow the [demo scope](DEMO.md) and [claim priorities](../AGENTS.md#february-1-competition-focus). The island kit, first 16 places and regional batches remain future work. P24 and P28 use one compact mission space.
+
 Every task has one owner, and nobody takes one from another list. Agents: don't read this whole file. `node tools/loop/next.mjs grok` prints your next task, and `chatgpt` or `claude` print theirs.
 
 - **Needs** are finished when `docs/done/<ID>.md` is on main.
@@ -490,12 +492,12 @@ Done when:
 - **Owner:** ChatGPT
 - **Needs:** P22, P25, P26
 - **Folder:** `game/jobs_bell/`
-- **Read:** The core loop, Tests to run in each stage
+- **Read:** Competition demo, Handcrafted world, The core loop, Tests to run in each stage
 
 Build:
 
 - A castle with a patrol, a bell clapper to carry off, and somebody to sell it to for `jobs.mesosphere`.
-- `play/bell_job.tscn`: the castle and the buyer, close together.
+- `play/bell_job.tscn`: the castle below the buyer, close together with a low escape arch. Keep the opening and hook point adjustable until D1. Reuse this layout in P28.
 
 Done when:
 
@@ -562,7 +564,7 @@ Done when:
 - **Owner:** Claude
 - **Needs:** P20, P21, P23, P24
 - **Folder:** `game/fight/`
-- **Read:** Tests to run in each stage
+- **Read:** Competition demo, Tests to run in each stage
 
 Build:
 
@@ -571,6 +573,7 @@ Build:
 Done when:
 
 - It can be won by attacking from above and by escaping below, and a recorded run shows each.
+- Both runs start from the same setup. The low arch gives cover and a reachable hook point. A loss and retry reset the ship, rope, rival, cargo and payment without a page reload.
 - The owner has played it.
 
 ### P29 Fight simulation

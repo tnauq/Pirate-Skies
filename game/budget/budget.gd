@@ -2,11 +2,11 @@ class_name Budget
 extends RefCounted
 ## Counts and checks the phone's budget for a scene.
 ## Limits are for the Compatibility renderer in a phone browser (iPhone 17e).
-## Reasons:
-## - triangles: vertex processing and fill rate stay under ~50k so the GPU keeps 30+ fps
+## Provisional content limits, pending hardware measurements.
+## - triangles: cap geometry submitted across all instance copies
 ## - meshes: each MeshInstance3D is roughly a draw call; stay under 100 to avoid CPU overhead
 ## - materials: unique materials cause state changes; keep under 12 for mobile
-## - lights: forward rendering cost grows with lights; 6 is safe for the prototype
+## - lights: forward rendering cost grows with lights; bound work per object
 ## - shadow_casters: shadow map rendering is the most expensive; limit to 40 geometry casters
 
 const LIMIT_TRIANGLES: int = 50000
@@ -36,22 +36,30 @@ static func within_limits(counts: Dictionary) -> bool:
 
 static func _walk(node: Node, counts: Dictionary) -> void:
 	if node is MeshInstance3D:
-		var mesh_instance: MeshInstance3D = node as MeshInstance3D
-		var mesh: Mesh = mesh_instance.mesh
-		if mesh != null:
-			counts.meshes += 1
-			var faces: PackedVector3Array = mesh.get_faces()
-			counts.triangles += faces.size() / 3
-			for surface: int in mesh.get_surface_count():
-				var material: Material = mesh.surface_get_material(surface)
-				if material != null:
-					counts.materials[material] = true
-				var override: Material = mesh_instance.get_surface_override_material(surface)
-				if override != null:
-					counts.materials[override] = true
-			if mesh_instance.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
-				counts.shadow_casters += 1
-	if node is Light3D:
+		_geometry(node,node.mesh,1,counts)
+	elif node is MultiMeshInstance3D and node.multimesh != null:
+		var batch: MultiMesh = node.multimesh
+		var copies := batch.visible_instance_count
+		_geometry(node,batch.mesh,batch.instance_count if copies < 0 else copies,counts)
+	elif node is Light3D:
 		counts.lights += 1
 	for child: Node in node.get_children():
-		_walk(child, counts)
+		_walk(child,counts)
+
+static func _geometry(item: GeometryInstance3D, mesh: Mesh, copies: int, counts: Dictionary) -> void:
+	if mesh == null or copies == 0:
+		return
+	counts.meshes += 1
+	counts.triangles += int(mesh.get_faces().size()/3)*copies
+	if item.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
+		counts.shadow_casters += 1
+	if item.material_overlay:
+		counts.materials[item.material_overlay] = true
+	for surface: int in mesh.get_surface_count():
+		var active := item.material_override
+		if active == null and item is MeshInstance3D:
+			active = item.get_surface_override_material(surface)
+		if active == null:
+			active = mesh.surface_get_material(surface)
+		if active:
+			counts.materials[active] = true

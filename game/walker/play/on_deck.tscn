@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/walker/on_deck.gd" id="1"]
+[ext_resource type="PackedScene" path="res://game/sloop/sloop.tscn" id="2"]
+
+[node name="OnDeck" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Sloop" parent="." instance=ExtResource("2")]
+
+[node name="Helm" type="Camera3D" parent="Sloop"]
+position = Vector3(0, 2.12, 7.16)
+rotation = Vector3(-0.14, 0, 0)
+fov = 80.0
+current = true
+
+[node name="HUD" type="CanvasLayer" parent="."]

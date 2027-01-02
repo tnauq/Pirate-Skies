@@ -8,6 +8,14 @@ Pirate Skies is a first-person steampunk piracy game inspired by Sea of Thieves.
 
 **How to read the numbers:** speeds, ranges, prices and times marked “starting value” are proposals to test. Everything else is agreed or a merged design choice.
 
+## Competition demo
+
+**February 1, 2027** is the target for one replayable solo bell theft in the Mesosphere. This scope takes priority over the full-game plans below. See the [production priorities and playtest dates](DEMO.md).
+
+Fly one hand-operated sloop to the castle, steal the clapper and sell it at the high trading post. One rival contests the return. Hold height and fight, or dive through the low arch using the bow hook for a tight turn. Both choices happen at the helm in the same fixed space. The castle, arch and buyer are the only three playable landmarks. Distant scenery supports navigation.
+
+Demonstrate both wins, a loss and a clean retry. Test touch controls throughout on iPhone 17e Safari. Keep one complete run playable before adding detail. Additional jobs, zones, fleets and the wider map can wait.
+
 ## The core loop
 
 1. Take a job or follow a landmark.
@@ -50,7 +58,7 @@ The look is stylized like Breath of the Wild, with simple graphics. Distant sail
 
 ### Island counts
 
-The counts are double those in Sea of Thieves, because the world has a third dimension.
+These are long-term world targets. The counts are double those in Sea of Thieves, because the world has a third dimension.
 
 | Zone | Based on | Outposts | Seaposts | Large islands | Small islands | Total |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -68,7 +76,11 @@ These places come on top of the island counts:
 - **Hanging shrines and treasuries:** a rising plume of glowing mist marks each one beneath a rock shelf.
 - **Uncharted places:** reefs, hidden docks and black-market buyers stay off the chart until found.
 
-Claude generates the islands. Outposts and a few landmarks are designed one by one, and the rest are assembled from reusable pieces. The finished map stays fixed so players can learn it by sight.
+### Handcrafted world
+
+The map must feel handcrafted. Use Sea of Thieves as the reference for how players learn places by sight. Give each island a purpose, a recognizable silhouette, a history visible in the terrain and an individually composed approach. Design the underside for players flying below. Shape the gaps between islands as carefully as the islands themselves.
+
+Reusable pieces and weighted variations are development tools. Curate alternatives, refine the chosen layout by hand and save it. Keep geography fixed across sessions. Reject repeated layouts, evenly scattered props and interchangeable landmarks. A player should be able to give directions from memory.
 
 ### Between islands
 
@@ -178,7 +190,7 @@ Gravity pulls outward and the wind is weak, so a ship keeps drifting the way it 
 
 ## Build plan
 
-The prototype is solo and offline, made in Godot and tested in an iPhone 17e’s browser. The finished game targets PC. Simulations tune the systems first, and controls get their own pass at the end or once a PC is available.
+The prototype is solo and offline, made in Godot and tested in an iPhone 17e’s browser. The finished game targets PC. The demo draws on stages 1–3 and tests controls from the first playable build. The table describes the wider roadmap. Stages 4–5 are outside the February submission.
 
 | Stage | What gets built | What it must show |
 | --- | --- | --- |
