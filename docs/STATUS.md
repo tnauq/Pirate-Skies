@@ -1,0 +1,1 @@
+$(cat /tmp/status_content.txt)
