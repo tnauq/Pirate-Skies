@@ -60,6 +60,10 @@ func _ready() -> void:
 	flash = Sailor.block(pistol,Vector3(0,.04,-.24),Vector3.ONE*.1,"ffcc53")
 	Sailor.block(blade,Vector3.ZERO,Vector3(.18,.055,.08),"edaa45")
 	Sailor.block(blade,Vector3(0,.36,0),Vector3(.06,.72,.026),"cde7f2")
+	# This drill uses a shadowless sun. Skip unused caster submissions.
+	for part: MeshInstance3D in find_children("*","MeshInstance3D",true,false):
+		part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	bake_colors()
 	var ui := CanvasLayer.new()
 	add_child(ui)
 	ui.add_child(hud)
@@ -134,3 +138,28 @@ func _physics_process(dt: float) -> void:
 	hud.text = "%s  •  %s  •  Boarder %d/%d  •  Breaches %d\n%s"%[
 		"Cutlass" if selected else "Pistol","Ready" if arms.cooldown<=0 else "Recovering",
 		health,DeckArms.LIFE,hull.breaches,result]
+
+# Keep individual animated pieces but share their material. The original
+# albedo and proportional glow are stored in each box's vertex colors.
+func bake_colors() -> void:
+	var paint := StandardMaterial3D.new()
+	paint.vertex_color_use_as_albedo = true
+	paint.vertex_color_is_srgb = true
+	paint.emission_enabled = true
+	paint.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
+	paint.emission = Color.WHITE*.38
+	for part: MeshInstance3D in find_children("*","MeshInstance3D",true,false):
+		if not part.mesh is BoxMesh:
+			continue
+		var source := part.mesh.surface_get_material(0) as StandardMaterial3D
+		if not source:
+			continue
+		var arrays := part.mesh.surface_get_arrays(0)
+		var colors := PackedColorArray()
+		colors.resize(arrays[Mesh.ARRAY_VERTEX].size())
+		colors.fill(source.albedo_color)
+		arrays[Mesh.ARRAY_COLOR] = colors
+		var baked := ArrayMesh.new()
+		baked.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+		baked.surface_set_material(0,paint)
+		part.mesh = baked
